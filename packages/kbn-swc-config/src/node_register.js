@@ -67,6 +67,10 @@ function getNodeRegisterSwcConfig(path, options = {}) {
     },
     module: {
       type: 'commonjs',
+      // Imports of packages are required on first use of an imported binding. Relative imports,
+      // side-effect imports, and `export * from` stay eager. Imports of a package that the
+      // server does not use at startup therefore do not load it, which reduces startup heap.
+      lazy: true,
     },
   });
 }

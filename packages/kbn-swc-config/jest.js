@@ -36,6 +36,13 @@ function getJestSwcConfig(path) {
         ],
       },
     },
+    module: {
+      ...config.module,
+      // Tests keep eager requires. Browser code never uses lazy requires in production, and some
+      // test libraries, such as @testing-library/react, register Jest hooks when first required,
+      // which fails when the first require happens inside a test.
+      lazy: false,
+    },
   };
 }
 

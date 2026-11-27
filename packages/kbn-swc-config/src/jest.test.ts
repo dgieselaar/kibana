@@ -18,7 +18,7 @@ describe('getJestSwcConfig', () => {
       tsx: true,
       decorators: true,
     });
-    expect(config.module).toEqual({ type: 'commonjs' });
+    expect(config.module).toEqual({ type: 'commonjs', lazy: false });
   });
 
   it('configures Emotion to retain development labels', () => {

@@ -7,6 +7,8 @@
  * License v3.0 only", or the "Server Side Public License, v 1".
  */
 
+import { transformSync } from '@swc/core';
+
 import { getNodeRegisterSwcConfig } from './node_register';
 
 describe('getNodeRegisterSwcConfig', () => {
@@ -61,7 +63,30 @@ describe('getNodeRegisterSwcConfig', () => {
   it('outputs CommonJS without preserving dynamic imports', () => {
     const config = getNodeRegisterSwcConfig('/repo/example.ts');
 
-    expect(config.module).toEqual({ type: 'commonjs' });
+    expect(config.module).toEqual({ type: 'commonjs', lazy: true });
+  });
+
+  it('requires packages on first use and keeps relative and side-effect imports eager', () => {
+    const { code } = transformSync(
+      [
+        "import { a } from 'some-package';",
+        "import { b } from './local';",
+        "import 'side-effect-package';",
+        "export * from 'reexported-package';",
+        'export const sum = () => a + b;',
+      ].join('\n'),
+      {
+        ...getNodeRegisterSwcConfig('/repo/example.ts'),
+        sourceMaps: false,
+        jsc: { ...getNodeRegisterSwcConfig('/repo/example.ts').jsc, externalHelpers: false },
+      }
+    );
+
+    expect(code).toMatch(/function _somepackage\(\) \{\s+const data = require\("some-package"\);/);
+    expect(code).toContain('_somepackage().a');
+    expect(code).toContain('const _local = require("./local");');
+    expect(code).toContain('require("side-effect-package");');
+    expect(code).toMatch(/_export_star\(require\("reexported-package"\), exports\);/);
   });
 
   it('disables external SWC config loading', () => {

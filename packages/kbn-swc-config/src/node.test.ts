@@ -103,9 +103,9 @@ describe('getNodeSwcConfig', () => {
       expect(prodConfig.jsc?.externalHelpers).toBe(true);
     });
 
-    it('outputs CommonJS modules', () => {
-      expect(devConfig.module).toEqual({ type: 'commonjs' });
-      expect(prodConfig.module).toEqual({ type: 'commonjs' });
+    it('outputs CommonJS modules with lazy requires of packages', () => {
+      expect(devConfig.module).toEqual({ type: 'commonjs', lazy: true });
+      expect(prodConfig.module).toEqual({ type: 'commonjs', lazy: true });
     });
 
     it('enables decorator metadata', () => {

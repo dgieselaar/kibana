@@ -38,6 +38,8 @@ function getNodeSwcConfig(path, options = {}) {
     inlineSourcesContent: !production,
     module: {
       type: 'commonjs',
+      // Imports of packages are required on first use of an imported binding.
+      lazy: true,
     },
     minify: false,
   };
