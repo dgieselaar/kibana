@@ -66,6 +66,8 @@ export function escapeNonLatin1(
     allowNewTargetOutsideFunction: true,
     allowSuperOutsideMethod: true,
     allowUndeclaredExports: true,
+    // Some packages ship untranspiled sources that use decorators.
+    plugins: ['decorators'],
   });
 
   const regions: Region[] = [];

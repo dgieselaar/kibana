@@ -83,6 +83,14 @@ describe('escapeNonLatin1', () => {
     expect(result?.code).toBe("export const s = '\\u2014';\nimport x from 'y';");
   });
 
+  it('parses decorators', () => {
+    const result = escapeNonLatin1(
+      "@decorate class A { @cache get name() { return '—'; } }",
+      'module'
+    );
+    expect(result?.code).toBe("@decorate class A { @cache get name() { return '\\u2014'; } }");
+  });
+
   it('throws when the source cannot be parsed', () => {
     expect(() => escapeNonLatin1("const s = '—'; const = ;", 'script')).toThrow(SyntaxError);
   });
