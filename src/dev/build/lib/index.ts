@@ -19,3 +19,4 @@ export * from './scan_copy';
 export * from './platform';
 export * from './scan';
 export * from './archive_utils';
+export * from './escape_non_latin1';
